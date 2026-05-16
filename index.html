@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Operational Solutions</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f8fafc;
+    --surface:   #ffffff;
+    --border:    #e2e8f0;
+    --border-md: #cbd5e1;
+    --text:      #0f172a;
+    --muted:     #64748b;
+    --subtle:    #94a3b8;
+    --blue:      #1d4ed8;
+    --blue-lt:   #3b82f6;
+    --blue-bg:   #eff6ff;
+    --blue-line: #bfdbfe;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Satoshi', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(248,250,252,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 60px;
+    display: flex; align-items: center;
+    padding: 0 5vw;
+    justify-content: space-between;
+  }
+  .nav-logo { font-size: .9rem; font-weight: 700; color: var(--text); }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: .82rem; font-weight: 500;
+    color: var(--muted); text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-btn {
+    font-family: 'Satoshi', sans-serif;
+    font-size: .8rem; font-weight: 600;
+    padding: .45rem 1.1rem;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 5px; cursor: pointer;
+    text-decoration: none; transition: background .2s;
+  }
+  .nav-btn:hover { background: var(--blue-lt); }
+
+  /* HERO */
+  .hero {
+    padding: 130px 5vw 90px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .75rem; font-weight: 600; color: var(--blue);
+    background: var(--blue-bg); border: 1px solid var(--blue-line);
+    border-radius: 100px; padding: .3rem .9rem; margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue); flex-shrink: 0;
+  }
+  .hero h1 {
+    font-size: 2.1rem; font-weight: 700; line-height: 1.25;
+    color: var(--text); margin-bottom: 1.2rem; letter-spacing: -.02em;
+  }
+  .hero p {
+    font-size: .95rem; color: var(--muted);
+    line-height: 1.75; margin-bottom: 2rem; max-width: 440px;
+  }
+  .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-family: 'Satoshi', sans-serif;
+    font-size: .83rem; font-weight: 600;
+    padding: .6rem 1.4rem; border-radius: 6px;
+    text-decoration: none; cursor: pointer; border: none; transition: all .2s;
+  }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: var(--blue-lt); }
+  .btn-ghost {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border-md);
+  }
+  .btn-ghost:hover { border-color: var(--blue-lt); color: var(--blue); }
+  .hero-right { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .hero-stat {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.3rem 1.2rem;
+  }
+  .hero-stat-num {
+    font-size: 1.6rem; font-weight: 700; color: var(--text);
+    line-height: 1; margin-bottom: .3rem;
+  }
+  .hero-stat-num span { color: var(--blue); }
+  .hero-stat-label { font-size: .77rem; font-weight: 500; color: var(--subtle); }
+
+  /* SECTIONS */
+  .section { padding: 80px 5vw; }
+  .section-alt {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header { max-width: 1100px; margin: 0 auto 3rem; }
+  .eyebrow {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: .7rem;
+  }
+  .section-header h2 {
+    font-size: 1.5rem; font-weight: 700;
+    letter-spacing: -.02em; color: var(--text); margin-bottom: .75rem;
+  }
+  .section-header p {
+    font-size: .93rem; color: var(--muted); line-height: 1.7; max-width: 520px;
+  }
+
+  /* CHALLENGES */
+  .grid-3 {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+  .ch-card {
+    background: var(--surface); padding: 2rem 1.8rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background .2s;
+  }
+  .ch-card:hover { background: var(--blue-bg); }
+  .ch-card:nth-child(3n) { border-right: none; }
+  .ch-card:nth-last-child(-n+3) { border-bottom: none; }
+  .ch-num {
+    font-size: .72rem; font-weight: 700;
+    color: var(--blue); letter-spacing: .1em; margin-bottom: .9rem;
+  }
+  .ch-card h3 { font-size: .93rem; font-weight: 600; color: var(--text); margin-bottom: .55rem; }
+  .ch-card p { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+
+  /* SOLUTIONS */
+  .sol-wrap { max-width: 1100px; margin: 0 auto; }
+  .sol-item {
+    border: 1px solid var(--border); border-radius: 8px;
+    margin-bottom: .5rem; overflow: hidden; transition: border-color .2s;
+  }
+  .sol-item.open { border-color: var(--blue-line); }
+  .sol-trigger {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.25rem 1.5rem; cursor: pointer;
+    background: var(--surface); transition: background .2s; user-select: none;
+  }
+  .sol-item.open .sol-trigger { background: var(--blue-bg); }
+  .sol-n { font-size: .7rem; font-weight: 700; color: var(--blue); letter-spacing: .1em; min-width: 28px; }
+  .sol-trigger h3 { flex: 1; font-size: .95rem; font-weight: 600; color: var(--text); }
+  .sol-icon {
+    width: 20px; height: 20px; border: 1px solid var(--border-md);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; color: var(--muted); flex-shrink: 0; transition: all .25s;
+  }
+  .sol-item.open .sol-icon {
+    background: var(--blue); border-color: var(--blue); color: #fff; transform: rotate(45deg);
+  }
+  .sol-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; background: var(--surface); }
+  .sol-item.open .sol-body { max-height: 620px; }
+  .sol-body-inner {
+    padding: 0 1.5rem 1.8rem 3.7rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+  }
+  .sol-col-title {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--subtle); margin-bottom: .7rem;
+  }
+  .sol-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+  .sol-list li {
+    font-size: .84rem; color: var(--muted);
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .sol-list li::before {
+    content: ''; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--blue-lt); flex-shrink: 0;
+  }
+
+  /* APPROACH */
+  .steps { max-width: 1100px; margin: 0 auto; display: flex; }
+  .step-item {
+    flex: 1; padding: 2rem 1.5rem;
+    border-left: 1px solid var(--border-md); position: relative;
+  }
+  .step-item::before {
+    content: ''; position: absolute; top: 2rem; left: -5px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+  .step-n { font-size: .7rem; font-weight: 700; color: var(--blue); letter-spacing: .1em; margin-bottom: .6rem; }
+  .step-item h3 { font-size: .92rem; font-weight: 600; color: var(--text); margin-bottom: .45rem; }
+  .step-item p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+  /* TECH */
+  .tech-grid {
+    max-width: 1100px; margin: 0 auto 2rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .tech-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.6rem 1.5rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .tech-card:hover { border-color: var(--blue-line); box-shadow: 0 2px 12px rgba(29,78,216,.06); }
+  .tc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-bottom: .9rem; }
+  .tech-card h3 { font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+  .tech-card p { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+  .pillars { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill {
+    font-size: .77rem; font-weight: 600; color: var(--blue);
+    background: var(--blue-bg); border: 1px solid var(--blue-line);
+    border-radius: 100px; padding: .3rem .9rem;
+  }
+
+  /* CTA */
+  .cta-section { padding: 90px 5vw; background: var(--text); }
+  .cta-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+  }
+  .cta-inner h2 {
+    font-size: 1.4rem; font-weight: 700; color: #fff;
+    margin-bottom: .6rem; letter-spacing: -.01em;
+  }
+  .cta-inner p { font-size: .88rem; color: #94a3b8; line-height: 1.7; max-width: 460px; }
+  .cta-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--text); }
+  .btn-white:hover { background: var(--bg); }
+  .btn-outline-w { background: transparent; color: #94a3b8; border: 1px solid #334155; }
+  .btn-outline-w:hover { border-color: #64748b; color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text); border-top: 1px solid #1e293b;
+    padding: 1.8rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .f-logo { font-size: .85rem; font-weight: 700; color: #fff; }
+  .f-logo span { color: var(--blue-lt); }
+  footer p { font-size: .77rem; color: #475569; }
+
+  /* FADE */
+  .fi { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+  .fi.show { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media(max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .ch-card { border-right: none; }
+    .steps { flex-direction: column; }
+    .step-item { border-left: none; border-top: 1px solid var(--border-md); padding: 1.5rem 0; }
+    .step-item::before { display: none; }
+    .tech-grid { grid-template-columns: 1fr 1fr; }
+    .cta-inner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .sol-body-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Devtrix<span></span></div>
+  <ul class="nav-links">
+    <li><a href="#challenges">Challenges</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#industries">Industries</a></li>
+  </ul>
+   <a href="mailto:trajkovskibojan11@gmail.com"  class="nav-btn">Contact us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Enterprise IT Development</div>
+<h1>Custom enterprise platforms built for complex industrial, logistics, and multi-country operations</h1>  
+<p>
+We design and develop centralized digital systems that eliminate workflow fragmentation, improve operational visibility, and support complex industrial, logistics, supplier, and cross-border operational environments.
+</p>      <div class="hero-actions">
+        <a href="#solutions" class="btn btn-blue">Explore solutions</a>
+        <a href="#contact" class="btn btn-ghost">Request a consultation</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5<span>+</span></div>
+        <div class="hero-stat-label">Core platforms</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100<span>%</span></div>
+        <div class="hero-stat-label">Custom built</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">AI</div>
+        <div class="hero-stat-label">Powered automation</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24<span>/7</span></div>
+        <div class="hero-stat-label">Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="challenges">
+  <div class="section-header fi">
+    <div class="eyebrow">Operational challenges</div>
+    <h2>Where organizations lose efficiency</h2>
+    <p>As complexity grows, the gaps in manual workflows and fragmented systems compound. We build against these exact problems.</p>
+  </div>
+  <div class="grid-3">
+    
+    <div class="ch-card fi"><div class="ch-num">01</div><h3>Multi-country coordination</h3><p>Managing activities across jurisdictions and entities creates communication fragmentation and coordination delays.</p></div>
+   <div class="ch-card fi">
+  <div class="ch-num">02</div>
+  <h3>Operational scaling complexity</h3>
+  <p>As industrial operations, supplier networks, logistics coordination, and regional activities expand, operational management becomes increasingly difficult without centralized digital infrastructure.</p>
+</div>
+    <div class="ch-card fi"><div class="ch-num">03</div><h3>Documentation at scale</h3><p>Permits, contracts, and compliance records become unmanageable without a structured, searchable digital system.</p></div>
+    <div class="ch-card fi"><div class="ch-num">04</div><h3>Logistics visibility gaps</h3><p>Without centralized tracking, transport and supply chain operations create blind spots and costly delays.</p></div>
+    <div class="ch-card fi"><div class="ch-num">05</div><h3>Manual workflows</h3><p>Spreadsheets and fragmented messaging tools increase error rates and slow decision-making across teams.</p></div>
+    <div class="ch-card fi"><div class="ch-num">06</div><h3>Limited transparency</h3><p>Management teams lack real-time operational insight, making strategic decisions reactive rather than informed.</p></div>
+    <div class="ch-card fi"><div class="ch-num">07</div><h3>Partner fragmentation</h3><p>Dozens of supplier and partner relationships without a unified platform leads to missed commitments.</p></div>
+  
+</div>
+</section>
+
+<section class="section section-alt" id="solutions">
+  <div class="section-header fi">
+    <div class="eyebrow">What we build</div>
+    <h2>Five integrated platform categories</h2>
+    <p>Each system is custom-engineered to your operational structure. Select a solution to view capabilities.</p>
+  </div>
+  <div class="sol-wrap">
+    <div class="sol-item" onclick="toggle(this)">
+      <div class="sol-trigger"><div class="sol-n">01</div><h3>Centralized Operational Management Platform</h3><div class="sol-icon">+</div></div>
+      <div class="sol-body"><div class="sol-body-inner">
+        <div><div class="sol-col-title">Features</div><ul class="sol-list"><li>Multi-country operational coordination</li>
+<li>Industrial project monitoring</li>
+<li>Supplier & contractor workflows</li><li>Project tracking &amp; timelines</li><li>Task coordination engine</li><li>Partner communication hub</li><li>Internal workflow automation</li><li>Document management</li><li>Real-time activity monitoring</li></ul></div>
+        <div><div class="sol-col-title">Benefits</div><ul class="sol-list"><li>Improved cross-team coordination</li><li>Reduced operational delays</li><li>Faster communication cycles</li><li>Full management visibility</li><li>Centralized operational control</li></ul></div>
+      </div></div>
+    </div>
+    <div class="sol-item" onclick="toggle(this)">
+      <div class="sol-trigger"><div class="sol-n">02</div><h3>Document &amp; Compliance Management System</h3><div class="sol-icon">+</div></div>
+      <div class="sol-body"><div class="sol-body-inner">
+        <div><div class="sol-col-title">Features</div><ul class="sol-list"><li>Permit & compliance tracking</li>
+<li>Technical & industrial documentation</li><li>AI document classification</li><li>Searchable digital archive</li><li>Expiration &amp; renewal reminders</li><li>Approval workflows</li><li>Regulatory record management</li><li>Audit trail &amp; digital tracking</li></ul></div>
+        <div><div class="sol-col-title">Benefits</div><ul class="sol-list"><li>Reduced administrative burden</li><li>Easier compliance management</li><li>Instant document access</li><li>Zero lost documentation risk</li></ul></div>
+      </div></div>
+    </div>
+    <div class="sol-item" onclick="toggle(this)">
+      <div class="sol-trigger"><div class="sol-n">03</div><h3>Logistics &amp; Transport Coordination System</h3><div class="sol-icon">+</div></div>
+      <div class="sol-body"><div class="sol-body-inner">
+        <div><div class="sol-col-title">Features</div><ul class="sol-list"><li>Real-time shipment tracking</li><li>Cross-border transport coordination</li><li>Industrial shipment visibility</li><li>Vehicle &amp; fleet coordination</li><li>Delivery status monitoring</li><li>Route management</li><li>Delay notifications &amp; alerts</li><li>Logistics analytics reporting</li></ul></div>
+        <div><div class="sol-col-title">Benefits</div><ul class="sol-list"><li>Full logistics visibility</li><li>Faster operational coordination</li><li>Reduced delays &amp; costs</li><li>Improved supply chain planning</li><li>Improved industrial supply chain control</li></ul></div>
+      </div></div>
+    </div>
+    <div class="sol-item" onclick="toggle(this)">
+      <div class="sol-trigger"><div class="sol-n">04</div><h3>Partner &amp; Supplier Management Platform</h3><div class="sol-icon">+</div></div>
+      <div class="sol-body"><div class="sol-body-inner">
+        <div><div class="sol-col-title">Features</div><ul class="sol-list"><li>Centralized supplier database</li><li>Regional partner coordination</li><li>Supplier verification workflows</li><li>Partner status tracking</li><li>Communication history log</li><li>Documentation management</li><li>Operational notes &amp; tagging</li></ul></div>
+        <div><div class="sol-col-title">Benefits</div><ul class="sol-list"><li>Organized relationship management</li><li>Streamlined coordination</li><li>Full operational transparency</li><li>Faster partner information access</li></ul></div>
+      </div></div>
+    </div>
+    <div class="sol-item" onclick="toggle(this)">
+      <div class="sol-trigger"><div class="sol-n">05</div><h3>Executive Dashboards &amp; Analytics</h3><div class="sol-icon">+</div></div>
+      <div class="sol-body"><div class="sol-body-inner">
+        <div><div class="sol-col-title">Features</div><ul class="sol-list"><li>KPI dashboards &amp; scorecards</li><li>Operational activity summaries</li><li>Logistics analytics views</li><li>Workflow performance monitoring</li><li>Scheduled executive reports</li></ul></div>
+        <div><div class="sol-col-title">Benefits</div><ul class="sol-list"><li>Faster executive decisions</li><li>Real-time operational insight</li><li>Better strategic oversight</li><li>Improved long-term planning</li></ul></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="approach">
+  <div class="section-header fi">
+    <div class="eyebrow">How we work</div>
+    <h2>A structured development process</h2>
+    <p>We do not implement generic software. Every system is architected around your specific workflows and organizational structure.</p>
+  </div>
+  <div class="steps">
+    <div class="step-item fi"><div class="step-n">01</div><h3>Operational analysis</h3><p>Deep review of your workflows, pain points, and organizational requirements before any design begins.</p></div>
+    <div class="step-item fi"><div class="step-n">02</div><h3>System architecture</h3><p>Design of a scalable technical blueprint tailored to your data flows and user needs.</p></div>
+    <div class="step-item fi"><div class="step-n">03</div><h3>Platform development</h3><p>Build using enterprise-grade, cloud-native technologies with security built in from the start.</p></div>
+    <div class="step-item fi"><div class="step-n">04</div><h3>Workflow automation</h3><p>Integration of AI automation and connection of all operational data flows into a single system.</p></div>
+    <div class="step-item fi"><div class="step-n">05</div><h3>Support &amp; scalability</h3><p>Ongoing maintenance, performance monitoring, and capacity planning as your business scales.</p></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="technology">
+  <div class="section-header fi">
+    <div class="eyebrow">Infrastructure</div>
+    <h2>Technology stack</h2>
+    <p>Built on modern, secure, and scalable enterprise infrastructure — designed to operate reliably at any scale.</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card fi"><div class="tc-dot"></div><h3>Cloud infrastructure</h3><p>Multi-region deployments with auto-scaling, failover, and high availability built in.</p></div>
+    <div class="tech-card fi"><div class="tc-dot"></div><h3>AI automation</h3><p>Intelligent document processing, classification, and predictive workflow automation.</p></div>
+    <div class="tech-card fi"><div class="tc-dot"></div><h3>Secure backend</h3><p>Enterprise-grade encryption, role-based access control, and security architecture.</p></div>
+    <div class="tech-card fi"><div class="tc-dot"></div><h3>Web platforms</h3><p>Responsive browser-based enterprise applications. No software installation required.</p></div>
+    <div class="tech-card fi"><div class="tc-dot"></div><h3>Real-time systems</h3><p>Live data streams, instant notifications, and synchronized operational views across teams.</p></div>
+    <div class="tech-card fi"><div class="tc-dot"></div><h3>Mobile ready</h3><p>Fully responsive interfaces optimized for field teams and mobile users on any device.</p></div>
+  </div>
+  <div class="pillars">
+    <span class="pill">Secure</span><span class="pill">Scalable</span><span class="pill">Flexible</span>
+    <span class="pill">Future-ready</span><span class="pill">API-first</span>
+    <span class="pill">Multi-tenant</span><span class="pill">Audit-compliant</span>
+  </div>
+</section>
+
+
+<section class="section" id="industries">
+  <div class="section-header fi">
+    <div class="eyebrow">Industry focus</div>
+    <h2>Operational environments we understand</h2>
+    <p>Our systems are designed for organizations operating in complex, documentation-heavy, and operationally demanding industries.</p>
+  </div>
+
+  <div class="pillars">
+    <span class="pill">Industrial operations</span>
+    <span class="pill">Mining &amp; metallurgy</span>
+    <span class="pill">Logistics &amp; transport</span>
+    <span class="pill">Investment operations</span>
+    <span class="pill">Supply chain coordination</span>
+    <span class="pill">Regional distribution</span>
+    <span class="pill">Multi-country operations</span>
+    <span class="pill">Compliance-heavy industries</span>
+    <span class="pill">Partner &amp; supplier networks</span>
+    <span class="pill">Document-heavy operations</span>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div>
+      <h2>Ready to simplify complex operations?</h2>
+      <p>Whether managing logistics, industrial projects, supplier ecosystems, operational documentation, or regional coordination — we build systems designed to simplify complexity and support scalable growth.</p>
+    </div>
+    <div class="cta-actions">
+        <a href="mailto:trajkovskibojan11@gmail.com"  class="btn btn-white">Contact our team</a>
+      <a href="#solutions" class="btn btn-outline-w">Review solutions</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Devtrix<span></span></div>
+  <p>Enterprise systems for industrial, logistics &amp; operational environments</p>
+  <p>© 2025 All rights reserved</p>
+</footer>
+
+<script>
+  function toggle(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.sol-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fi').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
